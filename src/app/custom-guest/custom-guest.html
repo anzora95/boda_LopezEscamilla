@@ -1,0 +1,80 @@
+<div class="confirmation-container">
+    <div class="personal-greeting">
+        <h2 class="front-oswald">¡Bienvenido {{ guestName }}!</h2>
+
+        <p class="front-oswald customMessage">{{customMessage}}
+        </p>
+
+        <p class="front-oswald noPlusOne">{{noPlusOneAlert}}</p>
+    </div>
+
+    <form class="guest-form" [formGroup]="guestForm" (ngSubmit)="submitGuestForm()">
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Nombre completo</mat-label>
+            <input
+                matInput
+                id="full-name"
+                type="text"
+                formControlName="fullName"
+                maxlength="50"
+                placeholder="Ingresa nombre y apellido"
+                autocomplete="name"
+            >
+            <mat-hint align="end">{{ guestForm.controls.fullName.value.length }}/50</mat-hint>
+            @if (guestForm.controls.fullName.touched && guestForm.controls.fullName.hasError('required')) {
+                <mat-error>
+                    El nombre completo es obligatorio.
+                </mat-error>
+            }
+            @if (guestForm.controls.fullName.touched && guestForm.controls.fullName.hasError('maxlength')) {
+                <mat-error *ngIf="guestForm.controls.fullName.touched && guestForm.controls.fullName.hasError('maxlength')">
+                    El nombre completo no puede superar 50 caracteres.
+                </mat-error>
+            }
+        </mat-form-field>
+
+        <div formArrayName="additionalNames" class="additional-list">
+            @for (control of additionalNames.controls; track $index; let i = $index) {
+            <div class="additional-item">
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Nombre adicional {{ i + 1 }}</mat-label>
+                    <input
+                        matInput
+                        [id]="'additional-name-' + i"
+                        type="text"
+                        [formControlName]="i"
+                        maxlength="50"
+                        placeholder="Nombre completo adicional"
+                        autocomplete="off"
+                    >
+                    <mat-hint align="end">{{ (control.value?.length ?? 0) }}/50</mat-hint>
+                    @if (control.touched && control.hasError('required')) {
+                        <mat-error>Este nombre es obligatorio.</mat-error>
+                    }
+                    @if (control.touched && control.hasError('maxlength')) {
+                        <mat-error>Este nombre no puede superar 50 caracteres.</mat-error>
+                    }
+                </mat-form-field>
+
+                <button mat-stroked-button color="warn" type="button" (click)="removeAdditionalName(i)">
+                    Quitar
+                </button>
+            </div>
+            }
+
+        </div>
+
+        <button mat-stroked-button color="primary" type="button" (click)="addAdditionalName()" [disabled]="!canAddAdditionalName">
+            Agregar otro nombre
+        </button>
+        <p class="helper">Puedes agregar hasta {{ maxAdditionalGuests }} nombres adicionales.</p>
+
+        <button mat-flat-button color="primary" type="submit" [disabled]="isSubmitting">
+            {{ isSubmitting ? 'Enviando...' : 'Enviar nombres' }}
+        </button>
+
+        <p class="success" *ngIf="submitMessage">{{ submitMessage }}</p>
+        <p class="error" *ngIf="submitError">{{ submitError }}</p>
+    </form>
+
+</div>

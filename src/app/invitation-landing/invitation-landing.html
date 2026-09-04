@@ -1,0 +1,79 @@
+<div class="invitation-landing-container bg-primary">
+
+    <div class ="greetings-container ">
+        <h1>Lopez Escamilla</h1>
+        <div class="img-greeting-container">
+            <img src="/proposal-base.jpg" alt="test" class="img-greeting-container">
+        </div>
+
+        <div class="first-details bg-accent">
+            <h2>¡Nos casamos!</h2>
+        </div>
+         
+    </div>
+
+    <div>
+
+        <h1 class="front-oswald">CEREMONIA</h1>
+
+        <h2 class="front-oswald">Parroquia San Juan Bautista</h2>
+        <h2 class="front-oswald">Olocuilta</h2>
+
+        <div class="img-church-container">
+            <img src="/img-church.jpeg" alt="church" class="img-church">
+        </div>
+
+    </div>
+
+    <div class="bg-accent">
+        <h1 class="front-oswald">RECEPCIÓN</h1>
+        <h2 class="front-oswald">Quinta Mirasol</h2>
+        <div class="img-venue-container">
+            <img src="/img-venue.jpeg" alt="reception" class="img-reception">
+        </div>
+    </div>
+
+    <div class="">
+        <h1 class="front-oswald">CONFIRMACIÓN</h1>
+        <h2 class="front-oswald">Por favor confirma tu asistencia</h2>
+        <p class="front-oswald">Ingresa tu codigo personalizado en el siguiente formulario:</p>
+
+        <form class="confirmation-form" [formGroup]="confirmationForm" (ngSubmit)="submitConfirmation()">
+            <mat-form-field appearance="outline" class="confirmation-field">
+                <mat-label>Codigo de invitacion</mat-label>
+                <input
+                    matInput
+                    id="invitation-code"
+                    type="text"
+                    formControlName="code"
+                    placeholder="Ejemplo: ABC123"
+                    autocomplete="off"
+                >
+                <mat-hint>Usa solo letras y numeros</mat-hint>
+                @if (confirmationForm.controls.code.hasError('required')) {
+                    <mat-error>
+                        El codigo es obligatorio.
+                    </mat-error>
+                }
+                @if (confirmationForm.controls.code.hasError('pattern')) {
+                    <mat-error >
+                        El codigo solo puede contener letras y numeros.
+                    </mat-error>
+                }
+            </mat-form-field>
+
+            <button mat-flat-button  type="submit" [disabled]="isSubmitting || confirmationForm.invalid">
+                {{ isSubmitting ? 'Enviando...' : 'Enviar' }}
+            </button>
+
+            @if (submitMessage) {
+                <p class="submit-feedback success">{{ submitMessage }}</p>
+            }
+            @if (submitError) {
+                <p class="submit-feedback error">{{ submitError }}</p>
+            }
+        </form>
+    </div>
+
+</div>
+
